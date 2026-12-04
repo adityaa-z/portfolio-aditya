@@ -12,8 +12,8 @@ export const profile = {
     whatsappDisplay: '0895-1019-2271',
     githubHandle: '@adityaa-z',
     githubUrl: 'https://github.com/adityaa-z',
-    instagramHandle: '@adityaa_cb',
-    instagramUrl: 'https://instagram.com/adityaa_cb',
+    instagramHandle: '@adityaa.cb',
+    instagramUrl: 'https://instagram.com/adityaa.cb',
     featuredSiteLabel: 'cupangklaten.my.id',
     featuredSiteUrl: 'https://cupangklaten.my.id',
 };
@@ -306,8 +306,8 @@ export const contactChannels = [
     },
     {
         label: 'INSTAGRAM',
-        value: '@adityaa_cb',
-        href: 'https://instagram.com/adityaa_cb',
+        value: '@adityaa.cb',
+        href: 'https://instagram.com/adityaa.cb',
         icon: 'fab fa-instagram',
         external: true,
     },
