@@ -1,3 +1,63 @@
+import { useEffect, useRef, useState } from 'react';
+
+function LiveSitePreview({ url, label, interactive = false }) {
+    const viewportRef = useRef(null);
+    const [scale, setScale] = useState(0.45);
+    const [loaded, setLoaded] = useState(false);
+
+    useEffect(() => {
+        const el = viewportRef.current;
+        if (!el) return undefined;
+
+        const updateScale = () => {
+            const width = el.clientWidth || 560;
+            setScale(width / 1280);
+        };
+
+        updateScale();
+
+        if (typeof ResizeObserver !== 'undefined') {
+            const observer = new ResizeObserver(updateScale);
+            observer.observe(el);
+            return () => observer.disconnect();
+        }
+
+        window.addEventListener('resize', updateScale);
+        return () => window.removeEventListener('resize', updateScale);
+    }, []);
+
+    return (
+        <div className="mp-live-browser">
+            <div className="mp-browser-bar">
+                <span className="mp-dot" />
+                <span className="mp-dot" />
+                <span className="mp-dot" />
+                <span className="mp-url">{label}</span>
+                <span className="mp-cupang-pill mp-live-badge">LIVE</span>
+            </div>
+            <div className="mp-live-viewport" ref={viewportRef}>
+                {!loaded && (
+                    <div className="mp-live-loading">
+                        <span>Memuat pratinjau {label}...</span>
+                    </div>
+                )}
+                <iframe
+                    src={url}
+                    title={`Pratinjau langsung ${label}`}
+                    loading="lazy"
+                    onLoad={() => setLoaded(true)}
+                    className={`mp-live-iframe ${loaded ? 'is-loaded' : ''} ${interactive ? 'is-interactive' : ''}`}
+                    style={{
+                        width: 1280,
+                        height: 860,
+                        transform: `scale(${scale})`,
+                    }}
+                />
+            </div>
+        </div>
+    );
+}
+
 export default function MiniPreview({ type, large = false }) {
     const sizeClass = large ? 'mp-frame mp-frame--large' : 'mp-frame';
 
@@ -134,38 +194,11 @@ export default function MiniPreview({ type, large = false }) {
 
         case 'project-cupang':
             return (
-                <div className={`${sizeClass} mp-cupang`}>
-                    <div className="mp-browser-bar">
-                        <span className="mp-dot" />
-                        <span className="mp-dot" />
-                        <span className="mp-url">cupangklaten.my.id</span>
-                    </div>
-                    <div className="mp-cupang-body">
-                        <div className="mp-cupang-nav">
-                            <span className="mp-cupang-brand">
-                                cans.betta <em>x</em> cupangklaten
-                            </span>
-                            <span className="mp-cupang-pill">LIVE</span>
-                        </div>
-                        <div className="mp-cupang-hero">
-                            <div className="mp-cupang-thumb">
-                                <i className="fas fa-fish" />
-                                <span>GALERI SOLITER · KLATEN</span>
-                            </div>
-                            <div className="mp-cupang-copy">
-                                <span className="mp-kicker-light">EST. DES 2022</span>
-                                <div className="mp-cupang-title">
-                                    Koleksi Ikan <em>Kelas Kompetisi</em>
-                                </div>
-                                <div className="mp-cupang-strip">
-                                    <span>STOK</span>
-                                    <span>PRESTASI</span>
-                                    <span>ARENA</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <LiveSitePreview
+                    url="https://www.cupangklaten.my.id/"
+                    label="cupangklaten.my.id"
+                    interactive={false}
+                />
             );
 
         default:

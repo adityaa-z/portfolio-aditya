@@ -2052,3 +2052,66 @@ button {
     flex-direction: column;
     gap: 10px;
 }
+
+
+/* Live Embedded Site Preview (cupangklaten.my.id) */
+.mp-live-browser {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #090a0d;
+}
+
+.mp-live-browser .mp-browser-bar {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(237, 234, 226, 0.1);
+    background: #0e1015;
+    flex-shrink: 0;
+}
+
+.mp-live-badge {
+    margin-left: auto;
+}
+
+.mp-live-viewport {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-height: 240px;
+    overflow: hidden;
+    background: #090a0d;
+}
+
+.mp-live-loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: rgba(237, 234, 226, 0.55);
+    z-index: 1;
+}
+
+.mp-live-iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: 0;
+    transform-origin: top left;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+    background: #090a0d;
+}
+
+.mp-live-iframe.is-loaded {
+    opacity: 1;
+}
+
+.mp-live-iframe.is-interactive {
+    pointer-events: auto;
+}
