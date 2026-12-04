@@ -32,9 +32,9 @@ export default function Hero() {
                         transition={{ duration: 0.75, delay: 0.3, ease: EDITORIAL_EASE }}
                     >
                         <p className="st-lead">
-                            Membangun antarmuka web yang bersih, cepat, dan berkarakter dengan{' '}
-                            <strong>Next.js</strong>, <strong>Tailwind CSS</strong>, dan{' '}
-                            <strong>JavaScript</strong>. Selain proyek custom, saya juga melayani{' '}
+                            Membangun website yang bersih, cepat, dan berkarakter dengan{' '}
+                            <strong>Laravel</strong>, <strong>React JS</strong>, <strong>Next.js</strong>, dan{' '}
+                            <strong>Tailwind CSS</strong>. Selain proyek custom, saya juga melayani{' '}
                             <strong>jasa undangan pernikahan web</strong> dan pembuatan website sesuai kebutuhan Anda.
                         </p>
 
@@ -61,7 +61,7 @@ export default function Hero() {
                         </div>
                         <div className="st-ledger-row">
                             <span className="st-ledger-label">FOKUS STACK</span>
-                            <strong className="st-ledger-val">Next.js · React · Tailwind</strong>
+                            <strong className="st-ledger-val">Laravel · React JS · Next.js</strong>
                         </div>
                         <div className="st-ledger-row">
                             <span className="st-ledger-label">LAYANAN</span>

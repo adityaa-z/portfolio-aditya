@@ -32,29 +32,29 @@ export const navLinks = [
 
 export const skills = [
     {
-        id: 'nextjs',
+        id: 'laravel',
         index: '01',
-        name: 'Next.js',
-        category: 'FRAMEWORK',
-        meta: 'React · SSR & SSG',
+        name: 'Laravel',
+        category: 'BACKEND & FULLSTACK',
+        meta: 'PHP · MVC · MySQL',
         description:
-            'Arsitektur web modern berbasis React dengan optimasi kecepatan muat, routing bersih, dan SEO yang kuat.',
+            'Framework PHP andalan untuk membangun struktur backend yang rapi, routing aman, dan integrasi database MySQL.',
     },
     {
-        id: 'javascript',
+        id: 'react-nextjs',
         index: '02',
-        name: 'JavaScript',
-        category: 'CORE LOGIC',
-        meta: 'ES6+ · Interaktif',
+        name: 'React & Next.js',
+        category: 'FRONTEND',
+        meta: 'React JS · Next.js · JavaScript',
         description:
-            'Pengelolaan state, transisi halus, dan interaksi antarmuka yang terasa responsif di setiap perangkat.',
+            'Membangun antarmuka interaktif berbasis komponen dengan performa tinggi, animasi halus, dan SEO optimal.',
     },
     {
         id: 'tailwind',
         index: '03',
         name: 'Tailwind CSS',
         category: 'DESIGN SYSTEM',
-        meta: 'Utility-First · UI',
+        meta: 'Utility-First · Responsive UI',
         description:
             'Sistem styling terstruktur untuk konsistensi tipografi, grid presisi, serta dukungan mode gelap dan terang.',
     },
