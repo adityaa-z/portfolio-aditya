@@ -270,12 +270,12 @@ export const projects = [
         summary:
             'Website e-commerce katalog ikan cupang hias kelas kompetisi lengkap dengan manajemen stok, etalase galeri editorial, mode gelap & terang, serta integrasi database modern.',
         detail:
-            'Dibangun dengan fokus pada kecepatan akses mobile, tampilan galeri yang tenang, pembaruan stok real-time berbasis Supabase, dan pengalaman belanja yang terhubung langsung ke WhatsApp.',
-        tech: ['Next.js', 'Tailwind CSS', 'Supabase'],
+            'Dibangun dengan fokus pada kecepatan akses mobile, tampilan galeri yang tenang, pembaruan stok real-time berbasis MySQL, dan pengalaman belanja yang terhubung langsung ke WhatsApp.',
+        tech: ['Next.js', 'Tailwind CSS', 'MySQL'],
         specs: [
             { label: 'Framework', value: 'Next.js' },
             { label: 'Styling', value: 'Tailwind CSS' },
-            { label: 'Database', value: 'Supabase' },
+            { label: 'Database', value: 'MySQL' },
             { label: 'Status', value: 'Aktif (Live)', isOk: true },
         ],
     },
